@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Akshita 🤍</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#000;color:#fff;overflow:hidden}
+
+/* LOCK SCREEN */
+#lock{position:fixed;inset:0;background:radial-gradient(circle,#ffb6d9,#ff5fa2,#2b0018);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10}
+#lock h1{font-size:3rem;text-shadow:0 0 20px #fff;margin-bottom:20px}
+#lock input{padding:12px 20px;border-radius:30px;border:none;font-size:1.2rem;text-align:center}
+#lock button{margin-top:15px;padding:10px 30px;border-radius:30px;border:none;font-size:1.1rem;cursor:pointer}
+#error{margin-top:10px;display:none}
+
+/* SLIDES */
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 2s ease}
+.slide.active{opacity:1}
+.content{background:rgba(0,0,0,0.45);padding:30px;border-radius:20px;max-width:90%;box-shadow:0 0 30px rgba(255,255,255,.2)}
+.line{text-align:center;font-size:1.1rem;line-height:1.6;opacity:0;animation:fadeIn 1s forwards;text-shadow:0 0 10px rgba(255,255,255,.7)}
+@keyframes fadeIn{to{opacity:1}}
+.blur{backdrop-filter:blur(6px)}
+.final{font-size:2.5rem;animation:shake .25s infinite;text-align:center}
+@keyframes shake{0%{transform:translateX(0)}50%{transform:translateX(-4px)}100%{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <h1>hieee Akshita 💗</h1>
+  <input id="pass" type="password" placeholder="💗💗💗💗💗💗" />
+  <button onclick="unlock()">Unlock 💞</button>
+  <div id="error">💔 wrong password</div>
+</div>
+
+<audio id="music" src="kal.mp3" loop></audio>
+
+<script>
+const PASSWORD='150608';
+const LINES_PER_SLIDE=11; // strict 10–12
+const SLIDE_DURATION=10000; // 10 seconds
+let slides=[];let current=0;let unlocked=false;
+
+const fullText=`Hi Akshita,
+Aaj tumhari yaad kuch zyada hi shor macha rahi hai.
+Isliye socha likh doon… shayad lafzon mein utar kar ye yaadein thodi shaant ho jaayein.
+
+Pata hai, tumhe ye sab padh ke lag sakta hai ki main bas likh raha hoon, ya drama kar raha hoon.
+Par sach ye hai ki kuch yaadein hoti hain jo bina awaaz ke bhi dil ko bhaari kar deti hain.
+Main bas ye poochna chahta tha — tumhari zindagi kaisi chal rahi hai?
+Padhai, sapne, aur wo sab jo tum roz khud se chupchaap share karti hogi.
+Dil se dua karta hoon ki tumhari zindagi mein hamesha roshni rahe,
+aur tumhari muskurahat kabhi kam na ho.
+
+Kabhi-kabhi 13 September chupchaap mere paas aa kar baith jaata hai.
+Sochta hoon, kaash us din hum mil liye hote.
+Shayad wo din meri zindagi ka sabse khoobsurat din ban jaata.
+Par shayad kuch pal milne ke liye nahi,
+sirf yaad banne ke liye hote hain.
+Galtiyan maine ki thi…
+aur unka bojh aaj bhi mere saath chalta hai.
+
+Aaj jab tumhe apni zindagi mein aage badhte hue dekhta hoon,
+toh dil ko ek ajeeb si tasalli milti hai.
+Tumhe khud ko sambhalte hue dekhna,
+khud ke liye ladte hue dekhna — ye jaankar khushi hoti hai.
+Tumhe bahut aage jaana hai, Akshita.
+Bas itna kehna chahta hoon — meri tarah mat ban jaana.
+Main kahin na kahin beech raaste mein khud ko hi chhod aaya.
+Tum apne sapnon ka haath kabhi mat chhodna.
+
+Apna khayal rakhna.
+Mujhe pata hai ab main koi khaas haq nahi rakhta ye sab kehne ka,
+par phir bhi… tumhari parwah dil ne kabhi chhodi nahi.
+Ghar jaata hoon toh meri didi aksar tumhara naam le leti hai,
+muskurate hue poochti hai — “ab bhi baat hoti hai?”
+Usse kaise bataun ki kuch rishton mein baatein khatam ho jaati hain,
+par khayal nahi.
+
+Ab main rukta hoon.
+Tumhe aur disturb nahi karna chahta.
+Aur haan — mera bilkul bhi iraada nahi hai cheezon ko wapas pehle jaisa banane ka.
+Agar mere lafzon ne kabhi tumhe chubha ho,
+toh dil se maafi chahta hoon.
+
+Jahan bhi ho,
+jaise bhi ho — khush rehna.
+Tumhari khushi hi kaafi hai.
+Bye… 🤍`;
+
+function unlock(){
+ if(document.getElementById('pass').value!==PASSWORD){document.getElementById('error').style.display='block';return}
+ document.getElementById('lock').style.display='none';
+ document.getElementById('music').play();
+ buildSlides();
+ current=0;slides[0].classList.add('active');
+ unlocked=true;
+ setInterval(nextSlide,SLIDE_DURATION);
+}
+
+function buildSlides(){
+ const lines=fullText.split('\n');
+ for(let i=0;i<lines.length;i+=LINES_PER_SLIDE){
+  const s=document.createElement('div');s.className='slide';s.style.backgroundImage=`url(image${slides.length+1}.jpg)`;
+  const box=document.createElement('div');box.className='content';
+  lines.slice(i,i+LINES_PER_SLIDE).forEach((l,idx)=>{const d=document.createElement('div');d.className='line';d.style.animationDelay=`${idx*0.2}s`;d.textContent=l;box.appendChild(d)});
+  s.appendChild(box);document.body.appendChild(s);slides.push(s);
+ }
+ // remaining images
+ for(let i=slides.length+1;i<=21;i++){const s=document.createElement('div');s.className='slide';s.style.backgroundImage=`url(image${i}.jpg)`;document.body.appendChild(s);slides.push(s)}
+ // final
+ const f=document.createElement('div');f.className='slide blur';f.innerHTML='<div class="content final">💔 bieee Akshita 😢</div>';document.body.appendChild(f);slides.push(f)
+}
+
+function nextSlide(){
+ if(!unlocked)return;
+ slides[current].classList.remove('active');
+ current++;
+ if(current<slides.length){slides[current].classList.add('active')}
+ if(current===slides.length-1){fadeMusic()}
+ if(current>=slides.length){setTimeout(()=>{window.location.href='about:blank'},3000)}
+}
+
+function fadeMusic(){
+ const m=document.getElementById('music');
+ const t=setInterval(()=>{m.volume=Math.max(0,m.volume-0.05);if(m.volume<=0)clearInterval(t)},200)
+}
+</script>
+</body>
+</html>
